@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Botón Escurridizo</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+            font-family: Arial, sans-serif;
+            overflow: hidden; /* Evita que aparezcan barras de desplazamiento */
+        }
+
+        #boton-corredor {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            background-color: #ff4757;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            position: absolute; /* Crucial para que se mueva por toda la pantalla */
+            transition: all 0.1s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <button id="boton-corredor">¡Haz click aquí!</button>
+
+    <script>
+        const boton = document.getElementById('boton-corredor');
+
+        const moverBoton = () => {
+            // Calculamos nuevas posiciones aleatorias dentro del ancho y alto de la ventana
+            const x = Math.random() * (window.innerWidth - boton.clientWidth);
+            const y = Math.random() * (window.innerHeight - boton.clientHeight);
+
+            boton.style.left = `${x}px`;
+            boton.style.top = `${y}px`;
+        };
+
+        // El evento 'mouseover' se dispara cuando el mouse toca el botón
+        boton.addEventListener('mouseover', moverBoton);
+
+        // Por si alguien es muy rápido y logra hacer click
+        boton.addEventListener('click', () => {
+            alert("¡Imposible! ¿Cómo lo lograste? 😲");
+        });
+    </script>
+</body>
+</html>
